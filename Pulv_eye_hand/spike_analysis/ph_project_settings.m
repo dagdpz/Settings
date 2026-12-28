@@ -18,7 +18,7 @@ keys.cal.min_trials_ch                  =5;                   % minimum number o
 
 %keys.cal.only_aborted_after_state=[2,4];
 keys.cal.process_spikes                  =1;      % you can choose not to run spikes at all           
-keys.cal.process_sites                   =0;      % you can choose not to run lfp sites at all (saving processing time)             
+keys.cal.process_sites                   =1;      % you can choose not to run lfp sites at all (saving processing time)             
 keys.cal.process_by_block                =0;      % you can choose not to run by block (body signals f.e.) at all (saving processing time)        
 
 
@@ -883,79 +883,51 @@ keys.sct(cs).color_option='monkeys_by_marker';
 %% population PSTH settings
 cc=0;
 
-%% sanity check Cue preference!
+% sanity check Cue preference!
 
-cc=cc+1;
-keys.pop(cc).tt.choice                  = 0;
-keys.pop(cc).tt.reach_hand              = [1 2];
-keys.pop(cc).normalization              = 'by_effector';
-keys.pop(cc).group_parameter            = 'ungrouped';
-keys.pop(cc).conditions_to_plot         = {'Ddre';'Ddsa';'Dcfr'}; 
-keys.pop(cc).epoch_PF                  	= 'Cue';
-keys.pop(cc).epoch_RF                  	= 'Cue';
-keys.pop(cc).epoch_GB                  	= 'none';
-keys.pop(cc).epoch_DN                   = 'Fhol';
-keys.pop(cc).epoch_BL                   = 'Fhol';
-keys.pop(cc).FR_subtract_baseline       = 1;
-keys.pop(cc).plot_per_position          = 1;
+% cc=cc+1;
+% keys.pop(cc).tt.choice                  = 0;
+% keys.pop(cc).tt.reach_hand              = [1 2];
+% keys.pop(cc).normalization              = 'by_effector';
+% keys.pop(cc).group_parameter            = 'ungrouped';
+% keys.pop(cc).conditions_to_plot         = {'Ddre';'Ddsa';'Dcfr'}; 
+% keys.pop(cc).epoch_PF                  	= 'Cue';
+% keys.pop(cc).epoch_RF                  	= 'Cue';
+% keys.pop(cc).epoch_GB                  	= 'none';
+% keys.pop(cc).epoch_DN                   = 'Fhol';
+% keys.pop(cc).epoch_BL                   = 'Fhol';
+% keys.pop(cc).FR_subtract_baseline       = 1;
+% keys.pop(cc).plot_per_position          = 1;
+% 
+% % Divided by Fhol (PER effector!)
+% cc=cc+1;
+% keys.pop(cc).tt.choice                  = 0;
+% keys.pop(cc).tt.reach_hand              = [1 2];
+% keys.pop(cc).normalization              = 'by_effector';
+% keys.pop(cc).group_parameter            = 'ungrouped';
+% keys.pop(cc).conditions_to_plot         = {'Ddre';'Ddsa';'Dcfr'}; 
+% keys.pop(cc).epoch_PF                  	= 'PreR';
+% keys.pop(cc).epoch_RF                  	= 'PreR';
+% keys.pop(cc).epoch_GB                  	= 'none';
+% keys.pop(cc).epoch_DN                   = 'Fhol';
+% keys.pop(cc).epoch_BL                   = 'Fhol';
+% keys.pop(cc).FR_subtract_baseline       = 1;
+% keys.pop(cc).plot_per_position          = 1;
+% 
+% cc=cc+1;
+% keys.pop(cc).tt.choice                  = 0;
+% keys.pop(cc).tt.reach_hand              = [1 2];
+% keys.pop(cc).normalization              = 'by_effector';
+% keys.pop(cc).group_parameter            = 'ungrouped';
+% keys.pop(cc).conditions_to_plot         = {'Ddre';'Ddsa';'Dcfr'}; 
+% keys.pop(cc).epoch_PF                  	= 'PreS';
+% keys.pop(cc).epoch_RF                  	= 'PreS';
+% keys.pop(cc).epoch_GB                  	= 'none';
+% keys.pop(cc).epoch_DN                   = 'Fhol';
+% keys.pop(cc).epoch_BL                   = 'Fhol';
+% keys.pop(cc).FR_subtract_baseline       = 1;
+% keys.pop(cc).plot_per_position          = 1;
 
-% Divided by Fhol (PER effector!)
-cc=cc+1;
-keys.pop(cc).tt.choice                  = 0;
-keys.pop(cc).tt.reach_hand              = [1 2];
-keys.pop(cc).normalization              = 'by_effector';
-keys.pop(cc).group_parameter            = 'ungrouped';
-keys.pop(cc).conditions_to_plot         = {'Ddre';'Ddsa';'Dcfr'}; 
-keys.pop(cc).epoch_PF                  	= 'PreR';
-keys.pop(cc).epoch_RF                  	= 'PreR';
-keys.pop(cc).epoch_GB                  	= 'none';
-keys.pop(cc).epoch_DN                   = 'Fhol';
-keys.pop(cc).epoch_BL                   = 'Fhol';
-keys.pop(cc).FR_subtract_baseline       = 1;
-keys.pop(cc).plot_per_position          = 1;
-
-cc=cc+1;
-keys.pop(cc).tt.choice                  = 0;
-keys.pop(cc).tt.reach_hand              = [1 2];
-keys.pop(cc).normalization              = 'by_effector';
-keys.pop(cc).group_parameter            = 'ungrouped';
-keys.pop(cc).conditions_to_plot         = {'Ddre';'Ddsa';'Dcfr'}; 
-keys.pop(cc).epoch_PF                  	= 'PreS';
-keys.pop(cc).epoch_RF                  	= 'PreS';
-keys.pop(cc).epoch_GB                  	= 'none';
-keys.pop(cc).epoch_DN                   = 'Fhol';
-keys.pop(cc).epoch_BL                   = 'Fhol';
-keys.pop(cc).FR_subtract_baseline       = 1;
-keys.pop(cc).plot_per_position          = 1;
-
-%% Divided by Fhol (PER HAND!)
-cc=cc+1;
-keys.pop(cc).tt.choice                  = 0;
-keys.pop(cc).tt.reach_hand              = [1 2];
-keys.pop(cc).normalization              = 'by_hand';
-keys.pop(cc).group_parameter            = 'ungrouped';
-keys.pop(cc).conditions_to_plot         = {'Ddre';'Ddsa';'Dcfr'}; 
-keys.pop(cc).epoch_PF                  	= 'PreR';
-keys.pop(cc).epoch_RF                  	= 'PreR';
-keys.pop(cc).epoch_GB                  	= 'none';
-keys.pop(cc).epoch_DN                   = 'Fhol';
-keys.pop(cc).epoch_BL                   = 'Fhol';
-keys.pop(cc).FR_subtract_baseline       = 1;
-keys.pop(cc).plot_per_position          = 1;
-
-cc=cc+1;
-keys.pop(cc).tt.choice                  = 0;
-keys.pop(cc).tt.reach_hand              = [1 2];
-keys.pop(cc).normalization              = 'by_hand';
-keys.pop(cc).group_parameter            = 'ungrouped';
-keys.pop(cc).conditions_to_plot         = {'Ddre';'Ddsa';'Dcfr'}; 
-keys.pop(cc).epoch_PF                  	= 'PreS';
-keys.pop(cc).epoch_RF                  	= 'PreS';
-keys.pop(cc).epoch_GB                  	= 'none';
-keys.pop(cc).epoch_DN                     = 'Fhol';
-keys.pop(cc).epoch_BL                   = 'Fhol';
-keys.pop(cc).FR_subtract_baseline       = 1;
-keys.pop(cc).plot_per_position          = 1;
 
 %% these 4 are HAND tuned units!
 
@@ -992,6 +964,68 @@ keys.pop(cc).FR_subtract_baseline       = 1;
 keys.pop(cc).group_excluded             = {'incongruent'}; 
 keys.pop(cc).plot_per_position          = 1;
 
+
+cc=cc+1;
+keys.pop(cc).tt.choice                  = 0;
+keys.pop(cc).tt.reach_hand              = [1 2];
+keys.pop(cc).normalization              = 'by_effector';
+keys.pop(cc).group_parameter            = 'in_PreS_hemifield_perhand_Ddsa_han';
+keys.pop(cc).conditions_to_plot         = {'Ddre';'Ddsa';'Dcfr'}; 
+keys.pop(cc).epoch_PF                   = 'PreS';
+keys.pop(cc).epoch_RF                   = 'PreS';
+keys.pop(cc).epoch_GB                   = 'none';
+keys.pop(cc).epoch_DN                   = 'Fhol';
+keys.pop(cc).epoch_BL                   = 'Fhol';
+keys.pop(cc).FR_subtract_baseline       = 1;
+keys.pop(cc).group_excluded             = {'incongruent'}; 
+keys.pop(cc).plot_per_position          = 1;
+
+cc=cc+1;
+keys.pop(cc).tt.choice                  = 0;
+keys.pop(cc).tt.reach_hand              = [1 2];
+keys.pop(cc).normalization              = 'by_effector';
+keys.pop(cc).group_parameter            = 'in_PreR_hemifield_perhand_Ddre_han';
+keys.pop(cc).conditions_to_plot         = {'Ddre';'Ddsa';'Dcfr'}; 
+keys.pop(cc).epoch_PF                   = 'PreR';
+keys.pop(cc).epoch_RF                   = 'PreR';
+keys.pop(cc).epoch_GB                   = 'none';
+keys.pop(cc).epoch_DN                   = 'Fhol';
+keys.pop(cc).epoch_BL                   = 'Fhol';
+keys.pop(cc).FR_subtract_baseline       = 1;
+keys.pop(cc).group_excluded             = {'incongruent'}; 
+keys.pop(cc).plot_per_position          = 1;
+
+
+% 
+% %% Divided by Fhol (PER HAND!)
+% cc=cc+1;
+% keys.pop(cc).tt.choice                  = 0;
+% keys.pop(cc).tt.reach_hand              = [1 2];
+% keys.pop(cc).normalization              = 'by_hand';
+% keys.pop(cc).group_parameter            = 'ungrouped';
+% keys.pop(cc).conditions_to_plot         = {'Ddre';'Ddsa';'Dcfr'}; 
+% keys.pop(cc).epoch_PF                  	= 'PreR';
+% keys.pop(cc).epoch_RF                  	= 'PreR';
+% keys.pop(cc).epoch_GB                  	= 'none';
+% keys.pop(cc).epoch_DN                   = 'Fhol';
+% keys.pop(cc).epoch_BL                   = 'Fhol';
+% keys.pop(cc).FR_subtract_baseline       = 1;
+% keys.pop(cc).plot_per_position          = 1;
+% 
+% cc=cc+1;
+% keys.pop(cc).tt.choice                  = 0;
+% keys.pop(cc).tt.reach_hand              = [1 2];
+% keys.pop(cc).normalization              = 'by_hand';
+% keys.pop(cc).group_parameter            = 'ungrouped';
+% keys.pop(cc).conditions_to_plot         = {'Ddre';'Ddsa';'Dcfr'}; 
+% keys.pop(cc).epoch_PF                  	= 'PreS';
+% keys.pop(cc).epoch_RF                  	= 'PreS';
+% keys.pop(cc).epoch_GB                  	= 'none';
+% keys.pop(cc).epoch_DN                   = 'Fhol';
+% keys.pop(cc).epoch_BL                   = 'Fhol';
+% keys.pop(cc).FR_subtract_baseline       = 1;
+% keys.pop(cc).plot_per_position          = 1;
+
 cc=cc+1;
 keys.pop(cc).tt.choice                  = 0;
 keys.pop(cc).tt.reach_hand              = [1 2];
@@ -1022,6 +1056,8 @@ keys.pop(cc).FR_subtract_baseline       = 1;
 keys.pop(cc).group_excluded             = {'incongruent'}; 
 keys.pop(cc).plot_per_position          = 1;
 
+
+%% Cue tuning (?)
 
 cc=cc+1;
 keys.pop(cc).tt.choice                  = 0;
@@ -1054,74 +1090,38 @@ keys.pop(cc).FR_subtract_baseline       = 1;
 keys.pop(cc).group_excluded             = {'incongruent'}; 
 keys.pop(cc).plot_per_position          = 1;
 
-% %% reach tuned subpopulation
-% 
-% cc=cc+1;
-% keys.pop(cc).tt.choice                  = 0;
-% keys.pop(cc).tt.reach_hand              = [1 2];
-% keys.pop(cc).tt.selection               = {'in_PeriR_hemifield_perhand_Ddre_han','CS'};
-% keys.pop(cc).normalization              = 'by_effector';
-% keys.pop(cc).group_parameter            = 'in_Cue_hemifield_perhand_Ddre_han';
-% keys.pop(cc).conditions_to_plot         = {'Ddre';'Ddsa';'Dcfr'}; 
-% keys.pop(cc).epoch_PF                  	= 'PreR';
-% keys.pop(cc).epoch_RF                  	= 'PreR';
-% keys.pop(cc).epoch_GB                  	= 'none';
-% keys.pop(cc).epoch_DN    = 'Fhol';
-% keys.pop(cc).epoch_BL                   = 'Fhol';
-% keys.pop(cc).FR_subtract_baseline       = 1;
-% keys.pop(cc).group_excluded             = {'incongruent'}; 
-% keys.pop(cc).plot_per_position          = 0;
-% 
-% cc=cc+1;
-% keys.pop(cc).tt.choice                  = 0;
-% keys.pop(cc).tt.reach_hand              = [1 2];
-% keys.pop(cc).tt.selection               = {'in_PeriR_hemifield_perhand_Ddre_han','IS'};
-% keys.pop(cc).normalization              = 'by_effector';
-% keys.pop(cc).group_parameter            = 'in_Cue_hemifield_perhand_Ddre_han';
-% keys.pop(cc).conditions_to_plot         = {'Ddre';'Ddsa';'Dcfr'}; 
-% keys.pop(cc).epoch_PF                  	= 'PreR';
-% keys.pop(cc).epoch_RF                  	= 'PreR';
-% keys.pop(cc).epoch_GB                  	= 'none';
-% keys.pop(cc).epoch_DN    = 'Fhol';
-% keys.pop(cc).epoch_BL                   = 'Fhol';
-% keys.pop(cc).FR_subtract_baseline       = 1;
-% keys.pop(cc).group_excluded             = {'incongruent'}; 
-% keys.pop(cc).plot_per_position          = 0;
-% 
-% 
-% %% Saccade tuned subpopulation
-% 
-% cc=cc+1;
-% keys.pop(cc).tt.choice                  = 0;
-% keys.pop(cc).tt.reach_hand              = [1 2];
-% keys.pop(cc).tt.selection               = {'in_PeriS_hemifield_perhand_Ddsa_han','CS'};
-% keys.pop(cc).normalization              = 'by_effector';
-% keys.pop(cc).group_parameter            = 'in_Cue_hemifield_perhand_Ddsa_han';
-% keys.pop(cc).conditions_to_plot         = {'Ddre';'Ddsa';'Dcfr'}; 
-% keys.pop(cc).epoch_PF                  	= 'PreS';
-% keys.pop(cc).epoch_RF                  	= 'PreS';
-% keys.pop(cc).epoch_GB                  	= 'none';
-% keys.pop(cc).epoch_DN    = 'Fhol';
-% keys.pop(cc).epoch_BL                   = 'Fhol';
-% keys.pop(cc).FR_subtract_baseline       = 1;
-% keys.pop(cc).group_excluded             = {'incongruent'}; 
-% keys.pop(cc).plot_per_position          = 0;
-% 
-% cc=cc+1;
-% keys.pop(cc).tt.choice                  = 0;
-% keys.pop(cc).tt.reach_hand              = [1 2];
-% keys.pop(cc).tt.selection               = {'in_PeriS_hemifield_perhand_Ddsa_han','IS'};
-% keys.pop(cc).normalization              = 'by_effector';
-% keys.pop(cc).group_parameter            = 'in_Cue_hemifield_perhand_Ddsa_han';
-% keys.pop(cc).conditions_to_plot         = {'Ddre';'Ddsa';'Dcfr'}; 
-% keys.pop(cc).epoch_PF                  	= 'PreS';
-% keys.pop(cc).epoch_RF                  	= 'PreS';
-% keys.pop(cc).epoch_GB                  	= 'none';
-% keys.pop(cc).epoch_DN    = 'Fhol';
-% keys.pop(cc).epoch_BL                   = 'Fhol';
-% keys.pop(cc).FR_subtract_baseline       = 1;
-% keys.pop(cc).group_excluded             = {'incongruent'}; 
-% keys.pop(cc).plot_per_position          = 0;
+%% no normalization
+
+cc=cc+1;
+keys.pop(cc).tt.choice                  = 0;
+keys.pop(cc).tt.reach_hand              = [1 2];
+keys.pop(cc).normalization              = 'none';
+keys.pop(cc).group_parameter            = 'in_PreS_hands_perhemifield_Ddsa_han';
+keys.pop(cc).conditions_to_plot         = {'Ddre';'Ddsa';'Dcfr'}; 
+keys.pop(cc).epoch_PF                  	= 'PreS';
+keys.pop(cc).epoch_RF                  	= 'PreS';
+keys.pop(cc).epoch_GB                  	= 'none';
+keys.pop(cc).epoch_DN                   = 'Fhol';
+keys.pop(cc).epoch_BL                   = 'Fhol';
+keys.pop(cc).FR_subtract_baseline       = 1;
+keys.pop(cc).group_excluded             = {'incongruent'}; 
+keys.pop(cc).plot_per_position          = 1;
+
+cc=cc+1;
+keys.pop(cc).tt.choice                  = 0;
+keys.pop(cc).tt.reach_hand              = [1 2];
+keys.pop(cc).normalization              = 'none';
+keys.pop(cc).group_parameter            = 'in_PreR_hands_perhemifield_Ddre_han';
+keys.pop(cc).conditions_to_plot         = {'Ddre';'Ddsa';'Dcfr'}; 
+keys.pop(cc).epoch_PF                  	= 'PreR';
+keys.pop(cc).epoch_RF                  	= 'PreR';
+keys.pop(cc).epoch_GB                  	= 'none';
+keys.pop(cc).epoch_DN                   = 'Fhol';
+keys.pop(cc).epoch_BL                   = 'Fhol';
+keys.pop(cc).FR_subtract_baseline       = 1;
+keys.pop(cc).group_excluded             = {'incongruent'}; 
+keys.pop(cc).plot_per_position          = 1;
+
 
 %% reaction time correlation
 cc=0;
@@ -1249,3 +1249,43 @@ keys.ndt(cc).WINDOWS_PER_TYPE{4}={...
 % keys.ndt(cc).decoding_parameters        = {'reach_hand','hemifield','effector','handspace'};
 % keys.ndt(cc).windows                    = {'Delay Period','Movement'};
 % keys.ndt(cc).type                       = 4;
+
+cc=0;
+
+%% linus right
+cc=cc+1;
+keys.loc(cc).target_area='dPulv_r';
+keys.loc(cc).monkey='Lin';
+keys.loc(cc).z_offset_mm = 26;
+keys.loc(cc).monkey_prefix = 'LI_';
+keys.loc(cc).vmr_path = 'Y:\MRI\Linus\20130614anat\LI_20130614_STEREO_neurological-TO-LI_20150619_chamR_normal_128.vmr';
+%keys.loc(cc).vmr_path = 'Y:\Projects\Pulv_microstim_behavior\behavior\electrode_localization\Linus\LI_20130614_STEREO_neurological-TO-LI_20150619_chamR_normal_128.vmr';
+keys.loc(cc).significance_to_plot = 'ungrouped';
+keys.loc(cc).saggital_or_coronal = 'coronal';
+keys.loc(cc).area_color = [1 0 0];
+keys.loc(cc).grid_id = 'GRID.22.2';
+
+%% linus left
+cc=cc+1;
+keys.loc(cc).target_area='dPulv_l';
+keys.loc(cc).monkey='Lin';
+keys.loc(cc).z_offset_mm = 26;
+keys.loc(cc).monkey_prefix = 'LI_';
+keys.loc(cc).vmr_path = 'Y:\MRI\Linus\20130614anat\LI_20130614_ACPC_neurological-TO-LI_20150619_chamL_normal_128.vmr';
+keys.loc(cc).significance_to_plot = 'ungrouped';
+keys.loc(cc).saggital_or_coronal = 'coronal';
+keys.loc(cc).area_color = [1 0 0];
+keys.loc(cc).grid_id = 'GRID.22.2';
+
+
+cc=cc+1;
+keys.loc(cc).target_area='dPulv_l';
+keys.loc(cc).monkey='Fla';
+keys.loc(cc).z_offset_mm = 26;
+keys.loc(cc).monkey_prefix = 'FL_';
+keys.loc(cc).vmr_path = 'Y:\MRI\Flaffus\20160509\dicom\0101\FL_20160509_left_chamber_normal_128.vmr';
+keys.loc(cc).significance_to_plot = 'ungrouped';
+keys.loc(cc).saggital_or_coronal = 'sagittal';
+keys.loc(cc).area_color = [1 0 0];
+keys.loc(cc).grid_id = 'GRID.22.2';
+

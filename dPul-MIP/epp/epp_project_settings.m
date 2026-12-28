@@ -3,15 +3,15 @@
 
 cfg.CONDITIONS = struct( ...
     'name', {'IHIS_control', 'IHCS_control', 'CHIS_control', 'CHCS_control', ...
-             'IHIS_choice', 'IHCS_choice', 'CHIS_choice', 'CHCS_choice'}, ...
+    'IHIS_choice', 'IHCS_choice', 'CHIS_choice', 'CHCS_choice'}, ...
     'color', {[0 128 255], [255 0 255], [0 255 0], [255 128 0], ...
-              [0 128 255]/2, [255 0 255]/2, [0 255 0]/2, [255 128 0]/2}, ...
+    [0 128 255]/2, [255 0 255]/2, [0 255 0]/2, [255 128 0]/2}, ...
     'parameters', num2cell(struct( ...
-        'choice', {0, 0, 0, 0, 1, 1, 1, 1}, ...
-        'hemifield', {-1, 1, -1, 1, -1, 1, -1, 1}, ...
-        'reach_hand', {-1, -1, 1, 1, -1, -1, 1, 1}, ...
-        'perturbation', {0, 0, 0, 0, 0, 0, 0, 0}, ...
-        'success', {1, 1, 1, 1, 1, 1, 1, 1}));
+    'choice', {0, 0, 0, 0, 1, 1, 1, 1}, ...
+    'hemifield', {-1, 1, -1, 1, -1, 1, -1, 1}, ...
+    'reach_hand', {-1, -1, 1, 1, -1, -1, 1, 1}, ...
+    'perturbation', {0, 0, 0, 0, 0, 0, 0, 0}, ...
+    'success', {1, 1, 1, 1, 1, 1, 1, 1})));
 
 
 cfg.WINDOWS = struct( ...
@@ -48,64 +48,64 @@ cfg.statistics.within_epoch_test = 'unpaired_ttest';
 cfg.statistics.across_epochs_test = 'paired_ttest';
 
 
-    if 0 % simple way to fill
-        k=0;
-        
-        k=k+1;
-        cfg.CONDITIONS(k).name='IHIS_control';
-        cfg.CONDITIONS(k).color=[0 128 255];
-        cfg.CONDITIONS(k).parameters.choice=0;
-        cfg.CONDITIONS(k).parameters.hemifield=-1;
-        cfg.CONDITIONS(k).parameters.reach_hand=-1;
-        cfg.CONDITIONS(k).parameters.perturbation=0;
-        k=k+1;
-        cfg.CONDITIONS(k).name='IHCS_control';
-        cfg.CONDITIONS(k).color=[255 0 255];
-        cfg.CONDITIONS(k).parameters.choice=0;
-        cfg.CONDITIONS(k).parameters.hemifield=1;
-        cfg.CONDITIONS(k).parameters.reach_hand=-1;
-        cfg.CONDITIONS(k).parameters.perturbation=0;
-        k=k+1;
-        cfg.CONDITIONS(k).name='CHIS_control';
-        cfg.CONDITIONS(k).color=[0 255 0];
-        cfg.CONDITIONS(k).parameters.choice=0;
-        cfg.CONDITIONS(k).parameters.hemifield=-1;
-        cfg.CONDITIONS(k).parameters.reach_hand=1;
-        cfg.CONDITIONS(k).parameters.perturbation=0;
-        k=k+1;
-        cfg.CONDITIONS(k).name='CHCS_control';
-        cfg.CONDITIONS(k).color=[255 128 0];
-        cfg.CONDITIONS(k).parameters.choice=0;
-        cfg.CONDITIONS(k).parameters.hemifield=1;
-        cfg.CONDITIONS(k).parameters.reach_hand=1;
-        cfg.CONDITIONS(k).parameters.perturbation=0;
-        
-        k=k+1;
-        cfg.CONDITIONS(k).name='IHIS_inactivation';
-        cfg.CONDITIONS(k).color=[0 128 255]/2;
-        cfg.CONDITIONS(k).parameters.choice=0;
-        cfg.CONDITIONS(k).parameters.hemifield=-1;
-        cfg.CONDITIONS(k).parameters.reach_hand=-1;
-        cfg.CONDITIONS(k).parameters.perturbation=[1 2 3];
-        k=k+1;
-        cfg.CONDITIONS(k).name='IHCS_inactivation';
-        cfg.CONDITIONS(k).color=[255 0 255]/2;
-        cfg.CONDITIONS(k).parameters.choice=0;
-        cfg.CONDITIONS(k).parameters.hemifield=1;
-        cfg.CONDITIONS(k).parameters.reach_hand=-1;
-        cfg.CONDITIONS(k).parameters.perturbation=[1 2 3];
-        k=k+1;
-        cfg.CONDITIONS(k).name='CHIS_inactivation';
-        cfg.CONDITIONS(k).color=[0 255 0]/2;
-        cfg.CONDITIONS(k).parameters.choice=0;
-        cfg.CONDITIONS(k).parameters.hemifield=-1;
-        cfg.CONDITIONS(k).parameters.reach_hand=1;
-        cfg.CONDITIONS(k).parameters.perturbation=[1 2 3];
-        k=k+1;
-        cfg.CONDITIONS(k).name='CHCS_inactivation';
-        cfg.CONDITIONS(k).color=[255 128 0]/2;
-        cfg.CONDITIONS(k).parameters.choice=0;
-        cfg.CONDITIONS(k).parameters.hemifield=1;
-        cfg.CONDITIONS(k).parameters.reach_hand=1;
-        cfg.CONDITIONS(k).parameters.perturbation=[1 2 3];
-        end
+if 0 % simple way to fill
+    k=0;
+
+    k=k+1;
+    cfg.CONDITIONS(k).name='IHIS_control';
+    cfg.CONDITIONS(k).color=[0 128 255];
+    cfg.CONDITIONS(k).parameters.choice=0;
+    cfg.CONDITIONS(k).parameters.hemifield=-1;
+    cfg.CONDITIONS(k).parameters.reach_hand=-1;
+    cfg.CONDITIONS(k).parameters.perturbation=0;
+    k=k+1;
+    cfg.CONDITIONS(k).name='IHCS_control';
+    cfg.CONDITIONS(k).color=[255 0 255];
+    cfg.CONDITIONS(k).parameters.choice=0;
+    cfg.CONDITIONS(k).parameters.hemifield=1;
+    cfg.CONDITIONS(k).parameters.reach_hand=-1;
+    cfg.CONDITIONS(k).parameters.perturbation=0;
+    k=k+1;
+    cfg.CONDITIONS(k).name='CHIS_control';
+    cfg.CONDITIONS(k).color=[0 255 0];
+    cfg.CONDITIONS(k).parameters.choice=0;
+    cfg.CONDITIONS(k).parameters.hemifield=-1;
+    cfg.CONDITIONS(k).parameters.reach_hand=1;
+    cfg.CONDITIONS(k).parameters.perturbation=0;
+    k=k+1;
+    cfg.CONDITIONS(k).name='CHCS_control';
+    cfg.CONDITIONS(k).color=[255 128 0];
+    cfg.CONDITIONS(k).parameters.choice=0;
+    cfg.CONDITIONS(k).parameters.hemifield=1;
+    cfg.CONDITIONS(k).parameters.reach_hand=1;
+    cfg.CONDITIONS(k).parameters.perturbation=0;
+
+    k=k+1;
+    cfg.CONDITIONS(k).name='IHIS_inactivation';
+    cfg.CONDITIONS(k).color=[0 128 255]/2;
+    cfg.CONDITIONS(k).parameters.choice=0;
+    cfg.CONDITIONS(k).parameters.hemifield=-1;
+    cfg.CONDITIONS(k).parameters.reach_hand=-1;
+    cfg.CONDITIONS(k).parameters.perturbation=[1 2 3];
+    k=k+1;
+    cfg.CONDITIONS(k).name='IHCS_inactivation';
+    cfg.CONDITIONS(k).color=[255 0 255]/2;
+    cfg.CONDITIONS(k).parameters.choice=0;
+    cfg.CONDITIONS(k).parameters.hemifield=1;
+    cfg.CONDITIONS(k).parameters.reach_hand=-1;
+    cfg.CONDITIONS(k).parameters.perturbation=[1 2 3];
+    k=k+1;
+    cfg.CONDITIONS(k).name='CHIS_inactivation';
+    cfg.CONDITIONS(k).color=[0 255 0]/2;
+    cfg.CONDITIONS(k).parameters.choice=0;
+    cfg.CONDITIONS(k).parameters.hemifield=-1;
+    cfg.CONDITIONS(k).parameters.reach_hand=1;
+    cfg.CONDITIONS(k).parameters.perturbation=[1 2 3];
+    k=k+1;
+    cfg.CONDITIONS(k).name='CHCS_inactivation';
+    cfg.CONDITIONS(k).color=[255 128 0]/2;
+    cfg.CONDITIONS(k).parameters.choice=0;
+    cfg.CONDITIONS(k).parameters.hemifield=1;
+    cfg.CONDITIONS(k).parameters.reach_hand=1;
+    cfg.CONDITIONS(k).parameters.perturbation=[1 2 3];
+end
